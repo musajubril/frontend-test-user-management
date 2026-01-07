@@ -10,12 +10,53 @@ import Link from "next/link";
 import Image from "next/image";
 import { MdLock, MdVisibility, MdOutlineVisibilityOff } from "react-icons/md";
 import { useState } from "react";
+import {
+  loginWithHardcodedUser,
+  loginWithMockApi,
+} from "@/services/auth.service";
+import Cookies from "js-cookie";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleTogglePasswordVisibility = () => {
     setShowPassword(!showPassword);
+  };
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    try {
+      // Logic to choose between hardcoded or mock api - for now we try hardcoded first, fallback (conceptually) or just pick one.
+      // Let's use hardcoded if email matches specific admin email, else mock api.
+      let result;
+      if (email === "admin@example.com") {
+        result = await loginWithHardcodedUser(email, password);
+      } else {
+        result = await loginWithMockApi(email, password);
+      }
+
+      // 1. Store in Cookie (for Middleware)
+      Cookies.set("auth_token", result.token, { expires: 7 }); // 7 days
+
+      // 2. Store in LocalStorage (for Client App)
+      localStorage.setItem("user", JSON.stringify(result.user));
+
+      // 3. Redirect
+      router.push("/users");
+    } catch (err: any) {
+      setError(err.message || "Login failed");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -37,9 +78,10 @@ export default function LoginPage() {
           <p className="text-slate-500 dark:text-[#9da6b9]">
             Enter your credentials to access the management dashboard.
           </p>
+          {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
         </div>
 
-        <div className="px-8 pb-10 flex flex-col gap-5">
+        <form onSubmit={handleLogin} className="px-8 pb-10 flex flex-col gap-5">
           <div className="flex flex-col gap-2">
             <Label htmlFor="email" className="text-slate-900 dark:text-white">
               Email Address
@@ -48,6 +90,9 @@ export default function LoginPage() {
               id="email"
               placeholder="name@company.com"
               type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
               className="h-12 bg-white dark:bg-[#111318] border-[#d1d5db] dark:border-[#3b4354] focus-visible:ring-[#135bec]/50"
             />
           </div>
@@ -72,6 +117,9 @@ export default function LoginPage() {
                 id="password"
                 placeholder="Enter your password"
                 type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
                 className="h-12 bg-white dark:bg-[#111318] border-[#d1d5db] dark:border-[#3b4354] focus-visible:ring-[#135bec]/50 pr-10"
               />
               <button
@@ -101,8 +149,11 @@ export default function LoginPage() {
                 Remember for 30 days
               </Label>
             </div>
-            <Button className="w-full h-12 text-base font-bold shadow-md hover:shadow-lg">
-              Sign In
+            <Button
+              disabled={loading}
+              className="w-full h-12 text-base font-bold shadow-md hover:shadow-lg"
+            >
+              {loading ? "Signing In..." : "Sign In"}
             </Button>
           </div>
 
@@ -122,7 +173,7 @@ export default function LoginPage() {
               </span>
             </div>
           </div>
-        </div>
+        </form>
       </Card>
     </div>
   );

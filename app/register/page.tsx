@@ -131,9 +131,9 @@ export default function RegisterPage() {
                   className="absolute right-4 text-slate-400 dark:text-[#9da6b9] hover:text-[#135bec] transition-colors flex items-center justify-center"
                 >
                   {showPassword ? (
-                    <MdOutlineVisibilityOff size={20} />
+                    <MdOutlineVisibilityOff size={20} className="cursor-pointer" />
                   ) : (
-                    <MdVisibility size={20} />
+                    <MdVisibility size={20} className="cursor-pointer" />
                   )}
                 </button>
               </div>
@@ -166,9 +166,9 @@ export default function RegisterPage() {
                   className="absolute right-4 text-slate-400 dark:text-[#9da6b9] hover:text-[#135bec] transition-colors flex items-center justify-center"
                 >
                   {showConfirmPassword ? (
-                    <MdOutlineVisibilityOff size={20} />
+                    <MdOutlineVisibilityOff size={20} className="cursor-pointer" />
                   ) : (
-                    <MdVisibility size={20} />
+                    <MdVisibility size={20} className="cursor-pointer" />
                   )}
                 </button>
               </div>
