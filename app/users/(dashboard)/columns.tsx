@@ -2,16 +2,16 @@
 
 import { ColumnDef } from "@tanstack/react-table";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { MdEdit, MdDelete } from "react-icons/md";
 import { Checkbox } from "@/components/ui/checkbox";
+import { getInitials } from "@/lib/utils";
 
 export type User = {
   id: string;
   name: string;
   email: string;
-  avatar: string;
   address: {
     city: string;
     street: string;
@@ -51,9 +51,10 @@ export const columns: ColumnDef<User>[] = [
       const user = row.original;
       return (
         <a href={`/users/${user.id}`} className="flex items-center gap-3 group">
-          <Avatar className="size-8">
-            <AvatarImage src={user.avatar} alt={user.name} />
-            <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+          <Avatar className="size-8 bg-[#1f2937] border border-[#374151]">
+            <AvatarFallback className="text-xs text-white bg-transparent">
+              {getInitials(user.name)}
+            </AvatarFallback>
           </Avatar>
           <span className="font-medium text-white group-hover:text-[#135bec] transition-colors">
             {user.name}

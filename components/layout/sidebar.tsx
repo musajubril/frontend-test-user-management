@@ -1,20 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import {
-  MdDashboard,
-  MdGroup,
-  MdSettings,
-  MdAnalytics,
-  MdDescription,
-  MdAdminPanelSettings,
-} from "react-icons/md";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { usePathname, useRouter } from "next/navigation";
+import { MdDashboard, MdAdminPanelSettings, MdLogout } from "react-icons/md";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useEffect, useState } from "react";
+import Cookies from "js-cookie";
+import { getInitials } from "@/lib/utils";
 
 export function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [currentUser, setCurrentUser] = useState({
     name: "Alex Morgan",
     email: "admin@company.com",
@@ -34,16 +30,13 @@ export function Sidebar() {
     }
   }, []);
 
-  const links = [
-    { href: "/dashboard", label: "Dashboard", icon: MdDashboard },
-    { href: "/users", label: "Users", icon: MdGroup },
-    { href: "/settings", label: "Settings", icon: MdSettings },
-  ];
+  const handleLogout = () => {
+    Cookies.remove("auth_token");
+    // User data preserved in localStorage as per request
+    router.push("/login");
+  };
 
-  const secondaryLinks = [
-    { href: "/analytics", label: "Analytics", icon: MdAnalytics },
-    { href: "/reports", label: "Reports", icon: MdDescription },
-  ];
+  const links = [{ href: "/users", label: "Dashboard", icon: MdDashboard }];
 
   return (
     <aside className="w-64 bg-[#18202f] border-r border-[#2b3446] flex flex-col hidden lg:flex h-screen fixed left-0 top-0">
@@ -79,36 +72,32 @@ export function Sidebar() {
             </Link>
           );
         })}
-        <div className="my-2 border-t border-[#2b3446]"></div>
-        {secondaryLinks.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors group"
-          >
-            <link.icon
-              className="group-hover:text-white transition-colors"
-              size={20}
-            />
-            <span className="font-medium">{link.label}</span>
-          </Link>
-        ))}
       </nav>
 
       <div className="p-4 border-t border-[#2b3446]">
-        <div className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">
-          <Avatar className="size-10 border border-[#2b3446]">
-            <AvatarImage src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGzMIa76j7Jc-fFdMY4z5pAEOLsqngU6-9wazBMSMnSqhcQW2Z6a4LzW3ra7h5xf0PA7qfnbd-15h9Q74cjlz11T3nKARNwaxEn2ks1bTiV_YBgVNR2AHUk1kMLQdf5gIHp4fMga16AiKbaotvFyeIYFDVjZMwzfmgJ_1_-QeUmrfWULBOitF_7DIugirpVMkAmygk0ntFJMi7gTztn7P5f9EMFnHrsY78qQyBGADE2PFc9D6RdVmJWL7HWcFyzn9oOLxWCDLAnJ8" />
-            <AvatarFallback>AM</AvatarFallback>
-          </Avatar>
-          <div className="flex flex-col overflow-hidden">
-            <span className="text-sm font-medium text-white truncate">
-              {currentUser.name}
-            </span>
-            <span className="text-xs text-slate-400 truncate">
-              {currentUser.email}
-            </span>
+        <div className="flex items-center justify-between p-2 rounded-lg hover:bg-white/5 transition-colors group">
+          <div className="flex items-center gap-3 overflow-hidden">
+            <Avatar className="size-10 border border-[#2b3446] bg-[#135bec]">
+              <AvatarFallback className="text-white bg-transparent">
+                {getInitials(currentUser.name)}
+              </AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col overflow-hidden">
+              <span className="text-sm font-medium text-white truncate">
+                {currentUser.name}
+              </span>
+              <span className="text-xs text-slate-400 truncate">
+                {currentUser.email}
+              </span>
+            </div>
           </div>
+          <button
+            onClick={handleLogout}
+            className="text-slate-400 hover:text-white transition-colors p-1"
+            title="Log out"
+          >
+            <MdLogout size={20} />
+          </button>
         </div>
       </div>
     </aside>
