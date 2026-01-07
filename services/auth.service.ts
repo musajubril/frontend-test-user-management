@@ -36,3 +36,17 @@ export async function loginWithMockApi(email: string, password: string) {
   }
   throw new Error("Invalid credentials (API)");
 }
+
+export async function register(name: string, email: string) {
+  // Simulate API call
+  await new Promise((resolve) => setTimeout(resolve, 1500));
+
+  // Simulate success
+  return {
+    token: "mock-jwt-token-register-" + Date.now(),
+    user: {
+      name,
+      email,
+    },
+  };
+}

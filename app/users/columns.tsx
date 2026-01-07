@@ -11,10 +11,17 @@ export type User = {
   id: string;
   name: string;
   email: string;
-  role: string;
-  status: string;
-  lastLogin: string;
   avatar: string;
+  address: {
+    city: string;
+    street: string;
+    suite: string;
+    zipcode: string;
+    geo: {
+      lat: string;
+      lng: string;
+    };
+  };
 };
 
 export const columns: ColumnDef<User>[] = [
@@ -70,26 +77,5 @@ export const columns: ColumnDef<User>[] = [
         {(row.original as any).address?.city}
       </div>
     ),
-  },
-  {
-    accessorKey: "role",
-    header: "Role",
-    enableHiding: true, // Allow hiding
-    filterFn: "equals", // Exact match for select filter
-    cell: ({ row }) => {
-      // We render it but it will be hidden by default via initialState or CSS if we choose,
-      // BUT user said "only want to display".
-      // Best approach: DO NOT RENDER content or return null?
-      // Tanstack table: if it's in `columns`, it renders.
-      // I will use `initialState` in DataTable to hide these columns.
-      return null;
-    },
-  },
-  {
-    accessorKey: "status",
-    header: "Status",
-    enableHiding: true,
-    filterFn: "equals",
-    cell: () => null,
   },
 ];

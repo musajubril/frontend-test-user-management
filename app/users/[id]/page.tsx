@@ -140,9 +140,6 @@ export default async function UserProfilePage({
                     <p className="text-base font-medium">{user.username}</p>
                   </div>
                   <div className="flex items-center justify-center md:justify-start gap-2 mt-2">
-                    <Badge className="bg-[#135bec]/10 text-[#135bec] border-[#135bec]/20 rounded-full px-2.5 py-0.5 text-xs font-medium hover:bg-[#135bec]/20">
-                      {user.status || "Active User"}
-                    </Badge>
                     <span className="text-[#9da6b9] text-sm">
                       ID: {user.id}
                     </span>

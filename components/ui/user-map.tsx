@@ -15,9 +15,6 @@ export default function UserMap({
   city: string;
 }) {
   useEffect(() => {
-    // Fix Leaflet's default icon path issues in Webpack/Next.js
-    // This needs to run on client only
-    // We modify the prototype directly or just set options
     delete (L.Icon.Default.prototype as any)._getIconUrl;
 
     L.Icon.Default.mergeOptions({

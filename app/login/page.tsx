@@ -60,22 +60,22 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-[#101622] p-4 relative overflow-hidden">
+    <div className="flex min-h-screen items-center justify-center bg-[#101622] p-4 relative overflow-hidden">
       {/* Background Gradients */}
       <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-0 overflow-hidden">
-        <div className="absolute -top-[10%] -right-[5%] w-[500px] h-[500px] rounded-full bg-[#135bec]/10 blur-[100px] opacity-50 dark:opacity-20"></div>
-        <div className="absolute -bottom-[10%] -left-[5%] w-[400px] h-[400px] rounded-full bg-purple-500/10 blur-[100px] opacity-50 dark:opacity-20"></div>
+        <div className="absolute -top-[10%] -right-[5%] w-[500px] h-[500px] rounded-full bg-[#135bec]/10 blur-[100px] opacity-20"></div>
+        <div className="absolute -bottom-[10%] -left-[5%] w-[400px] h-[400px] rounded-full bg-purple-500/10 blur-[100px] opacity-20"></div>
       </div>
 
-      <Card className="w-full max-w-[480px] border-gray-200 dark:border-[#282e39] shadow-sm dark:shadow-none bg-white dark:bg-[#1c1f27] z-10 relative">
+      <Card className="w-full max-w-[480px] border-[#282e39] shadow-none bg-[#1c1f27] z-10 relative">
         <div className="px-8 pt-10 pb-4 text-center">
-          <div className="mx-auto bg-[#135bec]/10 dark:bg-[#135bec]/20 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+          <div className="mx-auto bg-[#135bec]/20 w-12 h-12 rounded-full flex items-center justify-center mb-4">
             <MdLock className="text-[#135bec]" size={24} />
           </div>
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight">
+          <h2 className="text-2xl font-bold text-white mb-2 tracking-tight">
             Welcome back
           </h2>
-          <p className="text-slate-500 dark:text-[#9da6b9]">
+          <p className="text-[#9da6b9]">
             Enter your credentials to access the management dashboard.
           </p>
           {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
@@ -83,7 +83,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleLogin} className="px-8 pb-10 flex flex-col gap-5">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="email" className="text-slate-900 dark:text-white">
+            <Label htmlFor="email" className="text-white">
               Email Address
             </Label>
             <Input
@@ -93,16 +93,13 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="h-12 bg-white dark:bg-[#111318] border-[#d1d5db] dark:border-[#3b4354] focus-visible:ring-[#135bec]/50"
+              className="h-12 bg-[#111318] border-[#3b4354] focus-visible:ring-[#135bec]/50 text-white placeholder:text-slate-500"
             />
           </div>
 
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
-              <Label
-                htmlFor="password"
-                className="text-slate-900 dark:text-white"
-              >
+              <Label htmlFor="password" className="text-white">
                 Password
               </Label>
               <Link
@@ -120,12 +117,12 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="h-12 bg-white dark:bg-[#111318] border-[#d1d5db] dark:border-[#3b4354] focus-visible:ring-[#135bec]/50 pr-10"
+                className="h-12 bg-[#111318] border-[#3b4354] focus-visible:ring-[#135bec]/50 pr-10 text-white placeholder:text-slate-500"
               />
               <button
                 type="button"
                 onClick={handleTogglePasswordVisibility}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-[#9da6b9] hover:text-slate-700 dark:hover:text-white"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9da6b9] hover:text-white"
               >
                 {showPassword ? (
                   <MdOutlineVisibilityOff size={20} />
@@ -140,18 +137,18 @@ export default function LoginPage() {
             <div className="flex items-center space-x-3 group">
               <Checkbox
                 id="remember"
-                className="data-[state=checked]:bg-[#135bec] border-[#d1d5db] dark:border-[#3b4354]"
+                className="data-[state=checked]:bg-[#135bec] border-[#3b4354] bg-[#111318]"
               />
               <Label
                 htmlFor="remember"
-                className="text-slate-600 dark:text-[#9da6b9] font-medium cursor-pointer group-hover:text-slate-900 dark:group-hover:text-white transition-colors"
+                className="text-[#9da6b9] font-medium cursor-pointer group-hover:text-white transition-colors"
               >
                 Remember for 30 days
               </Label>
             </div>
             <Button
               disabled={loading}
-              className="w-full h-12 text-base font-bold shadow-md hover:shadow-lg"
+              className="w-full h-12 text-base font-bold shadow-md hover:shadow-lg bg-[#135bec] hover:bg-[#135bec]/90 text-white"
             >
               {loading ? "Signing In..." : "Sign In"}
             </Button>
@@ -159,10 +156,10 @@ export default function LoginPage() {
 
           <div className="relative py-2">
             <div className="absolute inset-0 flex items-center">
-              <Separator className="bg-[#e5e7eb] dark:bg-[#282e39]" />
+              <Separator className="bg-[#282e39]" />
             </div>
             <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-white dark:bg-[#1c1f27] px-2 text-slate-500 dark:text-[#9da6b9] text-sm font-normal normal-case">
+              <span className="bg-[#1c1f27] px-2 text-[#9da6b9] text-sm font-normal normal-case">
                 Don&apos;t have an account?{" "}
                 <Link
                   href="/register"

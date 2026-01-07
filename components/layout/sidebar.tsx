@@ -11,9 +11,28 @@ import {
   MdAdminPanelSettings,
 } from "react-icons/md";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useEffect, useState } from "react";
 
 export function Sidebar() {
   const pathname = usePathname();
+  const [currentUser, setCurrentUser] = useState({
+    name: "Alex Morgan",
+    email: "admin@company.com",
+  });
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+      try {
+        const parsed = JSON.parse(storedUser);
+        if (parsed.name && parsed.email) {
+          setCurrentUser(parsed);
+        }
+      } catch (e) {
+        console.error("Failed to parse user from local storage");
+      }
+    }
+  }, []);
 
   const links = [
     { href: "/dashboard", label: "Dashboard", icon: MdDashboard },
@@ -84,10 +103,10 @@ export function Sidebar() {
           </Avatar>
           <div className="flex flex-col overflow-hidden">
             <span className="text-sm font-medium text-white truncate">
-              Alex Morgan
+              {currentUser.name}
             </span>
             <span className="text-xs text-slate-400 truncate">
-              admin@company.com
+              {currentUser.email}
             </span>
           </div>
         </div>
