@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# User Management Dashboard
 
-## Getting Started
+A modern, responsive user management system built with Next.js 15, React, and Tailwind CSS.
 
-First, run the development server:
+## 🚀 Setup Instructions
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Prerequisites
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Node.js 18+ installed
+- npm or yarn
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Installation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1.  **Clone the repository**
 
-## Learn More
+    ```bash
+    git clone <repository-url>
+    cd frontend-test
+    ```
 
-To learn more about Next.js, take a look at the following resources:
+2.  **Install dependencies**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+    ```bash
+    npm install
+    # or
+    yarn install
+    ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3.  **Run the development server**
 
-## Deploy on Vercel
+    ```bash
+    npm run dev
+    ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4.  **Open the application**
+    Navigate to [http://localhost:3000](http://localhost:3000)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🏗️ Architectural Decisions
+
+### 1. Framework & Routing
+
+- **Next.js 15 (App Router)**: Leveraged for its robust server-side rendering capabilities, nested layouts, and route groups.
+- **Route Groups `(dashboard)`**: Used to isolate the Dashboard Layout (Sidebar + Header) from public pages (Login/Register) and the standalone Profile page.
+- **Server vs. Client Components**:
+  - **Server Components** default for pages to handle data fetching and metadata.
+  - **Client Components** extracted for interactive elements (Forms, Data Tables) to minimize hydration cost.
+
+### 2. Styling & Theming
+
+- **Tailwind CSS v4**: Utilized for utility-first styling with a custom configuration to enforce the dark theme palette (`bg-[#101622]`).
+- **Shadcn UI**: Adopted for accessible, reusable components (Buttons, Inputs, Cards) built on Radix UI primitives.
+
+### 3. State Management
+
+- **React Query**: Used for data fetching, caching, and state management of asynchronous user data.
+- **TanStack Table**: Powered the complex data table functionalities including pagination and sorting without bloat.
+- **URL State**: Search params are likely used for bookmarkable states (e.g., search queries).
+
+### 4. Authentication (Simulation)
+
+- **Middleware**: Protected routes (`/users`) using `auth_token` cookies.
+- **LocalStorage**: Used to persist "session" data on the client side to mimic a real logged-in user experience without a backend.
+
+## ⚖️ Trade-offs Made
+
+### 1. Mock Data vs. Real Backend
+
+- **Decision**: Used `jsonplaceholder` and local mock services.
+- **Trade-off**: Development speed was prioritized over real data persistence. User creation is "local-only" (localStorage) and does not persist across different browsers/devices.
+
+### 2. Client-Side Filtering
+
+- **Decision**: Implemented search and filtering within the `DataTable` component.
+- **Trade-off**: Excellent performance for small datasets (<1000 records) but would require server-side implementation for scaling to millions of users.
+
+### 3. SEO vs. App Structure
+
+- **Decision**: Converted Login/Register pages to Server Components to support `metadata` exports.
+- **Trade-off**: Required extracting form logic into separate client components, slightly increasing file count but ensuring better SEO and code separation.
+
+### 4. Dashboard Layout Scope
+
+- **Decision**: Removed the sidebar from the User Profile page (`/users/[id]`).
+- **Trade-off**: Provides a cleaner, focused view for the profile but breaks visual continuity with the main dashboard list. This was an explicit design choice.
